@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.saucedemo</groupId>
+        <artifactId>saucedemo-automation</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>task5-code-review</artifactId>
+    <name>Task 5 - Code review</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.saucedemo</groupId>
+            <artifactId>framework</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- ReviewedTest reuses the sort check written for task 3. -->
+        <dependency>
+            <groupId>com.saucedemo</groupId>
+            <artifactId>task3-sorting</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

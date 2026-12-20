@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.saucedemo</groupId>
+    <artifactId>saucedemo-automation</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+
+    <name>SauceDemo UI Automation</name>
+    <description>Selenium + TestNG automation for https://www.saucedemo.com</description>
+
+    <!-- One folder per task. task1-std holds documents only, so it is not a Maven module. -->
+    <modules>
+        <module>framework</module>
+        <module>task2-login</module>
+        <module>task3-sorting</module>
+        <module>task4-e2e-purchase</module>
+        <module>task5-code-review</module>
+    </modules>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <selenium.version>4.55.0</selenium.version>
+        <testng.version>7.12.0</testng.version>
+
+        <!-- Run-time switches (-Dheadless=true, -Dbrowser=edge, -DbaseUrl=..., -DtimeoutSeconds=...)
+             are passed by Surefire to the test JVM as system properties; defaults live in Config.java. -->
+
+        <!-- Lets "-pl <task> -am -Dtest=SomeTest" work: the other modules in the build simply run nothing. -->
+        <surefire.failIfNoSpecifiedTests>false</surefire.failIfNoSpecifiedTests>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.saucedemo</groupId>
+                <artifactId>framework</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.saucedemo</groupId>
+                <artifactId>task3-sorting</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.seleniumhq.selenium</groupId>
+                <artifactId>selenium-java</artifactId>
+                <version>${selenium.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.testng</groupId>
+                <artifactId>testng</artifactId>
+                <version>${testng.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- Unit tests in every module use TestNG. -->
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- TestNG logs through SLF4J; without a binding it prints a "no providers" warning on every run. -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-nop</artifactId>
+            <version>2.0.16</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.16.0</version>
+                <configuration>
+                    <!-- Task modules have test code only (no target/classes); with incremental compilation
+                         on, the plugin warns that it cannot read that folder on every rebuild. -->
+                    <useIncrementalCompilation>false</useIncrementalCompilation>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.6</version>
+                <configuration>
+                    <!-- Each UI test method opens its own browser, so methods can run in parallel. -->
+                    <parallel>methods</parallel>
+                    <threadCount>3</threadCount>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
